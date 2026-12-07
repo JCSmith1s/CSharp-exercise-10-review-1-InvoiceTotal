@@ -1,13 +1,15 @@
+using System.Diagnostics.Tracing;
+
 namespace InvoiceTotal
 {
-    public partial class Form1 : Form
+    public partial class frmInvoiceTotal : Form
     {
-        public Form1()
+        public frmInvoiceTotal()
         {
             InitializeComponent();
         }
 
-        const decimal SalesTaxPct = 7.75m;
+        decimal SalesTaxPct = 7.75m;
 
         private void btnCalculate_Click(object sender, EventArgs e)
         {
@@ -89,6 +91,17 @@ namespace InvoiceTotal
         private void btnExit_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void btnChangePct_Click(object sender, EventArgs e)
+        {
+            Form SalesTaxForm = new frmSalesTax();
+            DialogResult changePct = SalesTaxForm.ShowDialog();
+
+            if (changePct == DialogResult.OK)
+            {
+                lblTax.Text = "Tax (" + SalesTaxForm.Tag?.ToString() + "%):";
+            }
         }
     }
 }
