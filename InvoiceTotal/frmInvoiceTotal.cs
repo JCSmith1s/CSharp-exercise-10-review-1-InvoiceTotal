@@ -101,6 +101,8 @@ namespace InvoiceTotal
             if (changePct == DialogResult.OK)
             {
                 lblTax.Text = "Tax (" + SalesTaxForm.Tag?.ToString() + "%):";
+                SalesTaxPct = Convert.ToDecimal(SalesTaxForm.Tag?.ToString());
+                SalesTaxPct *= 0.01m;
             }
         }
     }

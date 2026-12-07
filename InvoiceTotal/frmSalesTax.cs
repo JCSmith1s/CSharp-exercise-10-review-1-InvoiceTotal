@@ -22,5 +22,56 @@ namespace InvoiceTotal
             Tag = txtSalesTax.Text;
             DialogResult = DialogResult.OK;
         }
+
+        public bool IsValidData()
+        {
+            bool success = true;
+            string errorMessage = "";
+
+            errorMessage += IsPresent(txtSalesTax.Text, "Subtotal");
+            errorMessage += IsDecimal(txtSalesTax.Text, "Subtotal");
+            errorMessage += IsWithinRange(txtSalesTax.Text, "Subtotal", 0, 10);
+
+            if (errorMessage != "")
+            {
+                success = false;
+                MessageBox.Show(errorMessage, "Entry Error");
+            }
+            return success;
+        }
+
+        public string IsPresent(string value, string name)
+        {
+            string msg = "";
+            if (value == "")
+            {
+                msg = $"{name} is a required field.\n";
+            }
+            return msg;
+        }
+
+        public string IsDecimal(string value, string name)
+        {
+            string msg = "";
+            if (!Decimal.TryParse(value, out _))
+            {
+                msg = $"{name} must be a valid decimal value.\n";
+            }
+            return msg;
+        }
+
+        public string IsWithinRange(string value, string name, decimal min,
+        decimal max)
+        {
+            string msg = "";
+            if (Decimal.TryParse(value, out decimal number))
+            {
+                if (number < min || number > max)
+                {
+                    msg = $"{name} must be between {min} and {max}.\n";
+                }
+            }
+            return msg;
+        }
     }
 }
